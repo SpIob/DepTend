@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import type { MissionStatus } from "@deptend/core/db/schema.js";
+import { trackEvent } from "@/lib/analytics";
 import { extractErrorMessage } from "@/lib/fetch-error";
 import { signInWithGitHub } from "@/lib/sign-in";
 import type {
@@ -131,6 +132,7 @@ export function MissionActions({
         return;
       }
       setRequest({ kind: "idle" });
+      trackEvent("mission_action", { action });
       if (onStatusChange !== undefined) {
         onStatusChange(missionId, patch);
       }

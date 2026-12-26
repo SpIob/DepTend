@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useSession } from "next-auth/react";
+import { trackEvent } from "@/lib/analytics";
 import { signInWithGitHub } from "@/lib/sign-in";
 import { extractErrorMessage } from "@/lib/fetch-error";
 import {
@@ -64,6 +65,7 @@ export function SubmitRepoForm({
       const data: unknown = await response.json();
 
       if (response.ok) {
+        trackEvent("repo_submitted", { notify_opt_in: notifyOptIn });
         const parsed = parseSubmitSuccess(data);
         const baseMessage = parsed?.message ?? "Submitted.";
         const repoId = parsed?.repoId;

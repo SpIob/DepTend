@@ -1,5 +1,15 @@
 ---
 
+**2026-12-26 — analytics expansion: Vercel Speed Insights added, first custom Web Analytics events on core user actions**
+
+### Added
+
+- **Vercel Speed Insights** (`@vercel/speed-insights` ^2.1.1) mounted alongside Web Analytics in `app/src/app/layout.tsx` (`<SpeedInsights />` from `@vercel/speed-insights/next`). Real-visitor Core Web Vitals (LCP/INP/CLS/TTFB) now land in the Vercel dashboard's Speed Insights tab — the LCP regressions the perf worktree kept having to hunt with synthetic probes get a continuous field-data signal instead. Zero-cost on the Hobby plan; no budget impact (§zero budget).
+- **First custom Web Analytics events** via a new `app/src/lib/analytics.ts` (`trackEvent()` wrapper around `track` from `@vercel/analytics`, production-gated identically to `<Analytics />`, attributes restricted to string/number/boolean): `mission_action` (`action: claim|unclaim|dismiss|undismiss`, fired from `MissionActions.callAction` on confirmed success), `repo_submitted` (`notify_opt_in`, fired from `SubmitRepoForm` on a 2xx), and `notification_subscription` (`action: subscribe|unsubscribe`, fired from `NotificationToggle` on confirmed success). Events carry aggregate signals only — no user identifiers, repo names, or free-form values, per transparency-first. `app/src/lib/analytics.test.ts` covers the production gate and forwarding.
+- Existing Vercel Web Analytics (`@vercel/analytics` ^2.0.1, `<Analytics />`) is unchanged; this entry's work is the first-party Vercel integration set beyond page views.
+
+---
+
 **2026-12-26 — repo cleanup sweep: one-shot agent scaffolding removed, raw perf probe dumps pruned (100 files, ~41 MB), agent-local dirs gitignored**
 
 ### Changed
