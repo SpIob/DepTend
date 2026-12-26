@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { signInWithGitHub } from "@/lib/sign-in";
+import { trackEvent } from "@/lib/analytics";
 import { extractErrorMessage } from "@/lib/fetch-error";
 import { isValidLogin } from "@/lib/login";
 import {
@@ -140,6 +141,7 @@ export function NotificationToggle({
       }
       setRequest({ kind: "idle" });
       setSubscribed(true);
+      trackEvent("notification_subscription", { action: "subscribe" });
       closeDisclosure();
     } catch {
       setRequest({ kind: "error", message: "Network error — try again." });
@@ -162,6 +164,7 @@ export function NotificationToggle({
       }
       setRequest({ kind: "idle" });
       setSubscribed(false);
+      trackEvent("notification_subscription", { action: "unsubscribe" });
       // Reset to defaults for next subscribe
       setEventTypes(defaultEventTypes());
     } catch {
