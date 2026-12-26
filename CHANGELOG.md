@@ -1,5 +1,15 @@
 ---
 
+**2026-12-26 — repo cleanup sweep: one-shot agent scaffolding removed, raw perf probe dumps pruned (100 files, ~41 MB), agent-local dirs gitignored**
+
+### Changed
+
+- **`.opencode-tasks/` removed.** The five staged `TASK-*.md` files and `run-all.sh` were the 2026-09-25 audit-pass delegation scaffolding; HANDOFF.md itself records that all five tasks executed and landed in `f2cbd93` (2026-09-26, PR #17). The paper trail stays in git history and the 2026-09-26 CHANGELOG entry; one-shot agent run-books no longer sit at HEAD.
+- **`reports/perf` raw probe dumps pruned (100 files, ~41 MB — 78% of the tracked tree by bytes).** The 2026-08-30 and 2026-09-05 rounds' cold/warm-N Lighthouse JSON series, `curl-probes.txt`, and `metrics.txt` are machine output; the distilled analysis remains in the round `summary.md` files, the round READMEs, and the ADR 0055/0056 proposal drafts. Every raw file a summary references as evidence is retained verbatim (round-1 cold baselines + screenshots, round-2 referenced passes, round-3 chip/curl probes); recent bundles (2026-09-25 cold start, 2026-11-02, 2026-11-16 LCP audit, `sarif-round-trip`, ADR verification probes) are untouched. Full dumps remain reachable in history via `git log --diff-filter=D -- reports/perf`.
+- **`.hermes/` and `.impeccable/` added to `.gitignore`** (any depth, covering `app/.impeccable/` too): agent/skill-local state and caches, same policy as `.agent-locks/` and AGENTS.md — machine artifacts, never repo content.
+
+---
+
 **2026-11-18 — hotfix: badge endpoint moved to `/api/badge/[owner]/[name]`; the first cut 500'd every `/api/repos` route in production (#38)**
 
 ### Fixed
