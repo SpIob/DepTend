@@ -63,6 +63,13 @@ coverage/
 # Agent locks
 .agent-locks/
 
+# Agent/skill-local state — machine artifacts, never repo content (same policy
+# as AGENTS.md and .agent-locks/ above). Covers Hermes project state and the
+# impeccable design skill's state + caches at any depth (config/hook cache at
+# the root, per-app surfaces/review artifacts under app/.impeccable/).
+.hermes/
+.impeccable/
+
 # Agent-local docs — never commit (Mico, 2026-10-31)
 AGENTS.md
 GROWTH_PLAN.md
